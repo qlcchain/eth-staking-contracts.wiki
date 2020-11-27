@@ -77,7 +77,7 @@ client:
 1. burn erc20 token
    1. client call eth contract ` burn` to burn erc20 token.
 2. update ui
-   1. client call hub `SwapInfoByTxHash` by eth transaction hash. if state is WithDrawDone , represents the whole process successfully. 
+   1. client call hub `SwapInfoByTxHash` by eth transaction hash. if state is WithdrawDone , represents the whole process successfully. 
 
 
 
