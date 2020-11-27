@@ -36,10 +36,10 @@ as hub use jwt authentication, when call hub interface,  client should put a key
 
 get detail swap info from rpc, and swap state is:
 
-- `DepositPending`     when deposit, nep5 locked done, but erc20 not minted yet
-- `DepositDone`           when deposit, nep5 locked done, and erc20 minted done
-- `WithDrawPending`   when withdraw, erc20 burned done, but nep5 not returned yet
-- `WithDrawDone`         when withdraw, erc20 burned done, and nep5 returned done
+- 0:`DepositPending`     when deposit, nep5 locked done, but erc20 not minted yet
+- 1:`DepositDone`           when deposit, nep5 locked done, and erc20 minted done
+- 2:`WithDrawPending`   when withdraw, erc20 burned done, but nep5 not returned yet
+- 3:`WithDrawDone`         when withdraw, erc20 burned done, and nep5 returned done
 
 
 
