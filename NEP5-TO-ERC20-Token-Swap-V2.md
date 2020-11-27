@@ -61,21 +61,21 @@ get detail swap info from rpc, and swap state is:
 
 client:
 
-1. lock nep5 token,  there are two ways to call,  you can choose either.
+step1:  lock nep5 token,  there are two ways to call,  you can choose either.
 
-	- client itself sends transactions to the neo node.   client call neo `lock` to lock nep5 token. if transaction is successful, call hub `NeoTransactionConfirmed`  (as chart1)
+- way1: client itself sends transactions to the neo node.   client call neo `lock` to lock nep5 token. if transaction is successful, call hub `NeoTransactionConfirmed`  (as chart1)
 
-   - client calls hub to send neo transaction.  first call hub `PackNeoTransaction` to get unsigned transaction,  client sign the transaction by user's account, then call hub `SendNeoTransaction` to send signed transaction to neo chain.   (as chart2)
+ - way2: client calls hub to send neo transaction.  first call hub `PackNeoTransaction` to get unsigned transaction,  client sign the transaction by user's account, then call hub `SendNeoTransaction` to send signed transaction to neo chain.   (as chart2)
 
-2. mint erc20 token：
+step2: mint erc20 token：
 
-   1. client call hub `SwapInfoByTxHash` by neo transaction hash regularly, wait state to DepositPending
-   2. client call hub `GetEthOwnerSign` to get hub's signature
-   3. client call eth contract `mint` to mint erc20 token
+1. first, client call hub `SwapInfoByTxHash` by neo transaction hash regularly, wait state to DepositPending
+2. then, client call hub `GetEthOwnerSign` to get hub's signature
+3. then, client call eth contract `mint` to mint erc20 token
 
-3. update ui
+step3: update ui
 
-   1. client call hub `SwapInfoByTxHash` by neo transaction hash regularly,  if state is DepositDone , represents the whole process successfully. 
+1. client call hub `SwapInfoByTxHash` by neo transaction hash regularly,  if state is DepositDone , represents the whole process successfully. then update ui
 
 
 
@@ -87,10 +87,14 @@ client:
 
 client:
 
-1. burn erc20 token
-   1. client call eth contract ` burn` to burn erc20 token.
-2. update ui
-   1. client call hub `SwapInfoByTxHash` by eth transaction hash. if state is WithdrawDone , represents the whole process successfully. 
+step1: burn erc20 token
+
+1. client call eth contract ` burn` to burn erc20 token.
+
+step2: update ui
+
+1. client call hub `SwapInfoByTxHash` by eth transaction hash regularly. if state is WithdrawDone , represents the whole process successfully. then updata ui 
+
 
 
 
