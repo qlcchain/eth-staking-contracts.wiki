@@ -24,9 +24,9 @@ as hub use jwt authentication, when call hub interface,  client should put a key
 ## contract
 
 - contract address:   
-  - eth contract: 0xA54635fEF627Ba8D0Bed2142221bC3C04Bafb8Bb
-  - neo contract: bfcbb52d61bc6d3ef2c8cf43f595f4bf5cac66c5
-  - or call hub `Info/Ping`  to get contract address
+  - call hub `Info/Ping`  to get eth/neo contract address
+  - eth contract: 0xE2484A4178Ce7FfD5cd000030b2a5de08c0Caf8D (rinkeby测试网)
+  - neo contract: bfcbb52d61bc6d3ef2c8cf43f595f4bf5cac66c5 (neo测试网)
 
 - eth api:  https://docs.qlcchain.online/eth-staking-contracts/
 
