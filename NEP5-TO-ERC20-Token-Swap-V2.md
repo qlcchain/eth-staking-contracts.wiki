@@ -39,7 +39,7 @@ get detail swap info from rpc, and swap state is:
 - 1:`DepositDone`           when deposit, nep5 locked done, and erc20 minted done
 - 2:`WithDrawPending`   when withdraw, erc20 burned done, but nep5 not returned yet
 - 3:`WithDrawDone`         when withdraw, erc20 burned done, and nep5 returned done
-
+- 4:`WithDrawFail`          when withdraw, erc20 burned done, but nep5 returned fail
 
 
 
@@ -92,7 +92,7 @@ step1: burn erc20 token
 
 step2: update ui
 
-1. client call hub `SwapInfoByTxHash` by eth transaction hash regularly. if state is WithdrawDone , represents the whole process successfully. then updata ui 
+1. client call hub `SwapInfoByTxHash` by eth transaction hash regularly. if state is WithdrawDone , represents the whole process successfully. then updata ui.  if state is WithDrawFail, call `EthTransactionConfirmed` to continue.
 
 
 
