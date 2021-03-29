@@ -59,17 +59,17 @@ client:
 
 step1:  lock qgas token
 
-1. call `/qgasswap/getPledgeBlock`  to get contract send block. 
+1. call `/qgasswap/getPledgeSendBlock`  to get contract send block. 
    - params:
-     - `pledgeAddress` : qgas address to pledge qgas token
+     - `fromAddress` : user's qgas address to pledge qgas token
      - `amount` : qgas amount to pledge
-     - `erc20ReceiverAddr`:  erc20/bep20 address to receiver minted qgas on eth/bsc chain
+     - `tokenMintedToAddress`:  erc20/bep20 address to receiver minted qgas on eth/bsc chain
      - `chainType`: ` eth` or `bsc`
    - returns:
      - `hash`: block hash, use this to sign
      - `root`: block root, use this to calculate work 
 
-2. client sign and calculate work by `getPledgeBlock` return values
+2. client sign and calculate work by `getPledgeSendBlock` return values
 
 3. call `qgasswap/processBlock` to process block on qlc chain
 
@@ -107,8 +107,8 @@ step1: burn erc20 token
 step2: return qgas
 
 1. client call hub `qgasswap/swapInfoByTxHash` by eth/bsc hash regularly, wait state to `QGasWithDrawPending`
-2. call` /qgasswap/getWithdrawBlock` to get contract reward block. 
-3. client sign and calculate work by `getWithdrawBlock` return values
+2. call` /qgasswap/getWithdrawRewardBlock` to get contract reward block. 
+3. client sign and calculate work by `getWithdrawRewardBlock` return values
 4. call `qgasswap/processBlock` to process block on qlc chain
 
 step3: update ui
