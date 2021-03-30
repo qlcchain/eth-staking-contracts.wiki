@@ -1,6 +1,6 @@
 
 
-Nep5 QLC holders can through the cross-chain swap function, 1:1 conversion into ERC20 QLC, users can also operate in the reverse direction.
+Nep5 QLC holders can through the cross-chain swap function, 1:1 conversion into ERC20/BEP20  QLC, users can also operate in the reverse direction.
 
   
 
@@ -24,10 +24,8 @@ as hub use jwt authentication, when call hub interface,  client should put a key
 ## contract
 
 - contract address:   
-  - call hub `Info/Ping`  to get eth/neo contract address
-  - eth contract: 0xE2484A4178Ce7FfD5cd000030b2a5de08c0Caf8D (rinkeby测试网)
-  - neo contract: bfcbb52d61bc6d3ef2c8cf43f595f4bf5cac66c5 (neo测试网)
-
+  - call hub `Info/Config`  to get eth/neo contract address
+  
 - eth api:  https://docs.qlcchain.online/eth-staking-contracts/
 
 
@@ -36,11 +34,11 @@ as hub use jwt authentication, when call hub interface,  client should put a key
 
 get detail swap info from rpc, and swap state is:
 
-- 0:`DepositPending`     when deposit, nep5 locked done, but erc20 not minted yet
-- 1:`DepositDone`           when deposit, nep5 locked done, and erc20 minted done
-- 2:`WithDrawPending`   when withdraw, erc20 burned done, but nep5 not returned yet
-- 3:`WithDrawDone`         when withdraw, erc20 burned done, and nep5 returned done
-- 4:`WithDrawFail`         when withdraw, erc20 burned done, but nep5 returned fail
+- 0:`DepositPending`     when deposit, nep5 locked done, but erc20/nep20 not minted yet
+- 1:`DepositDone`           when deposit, nep5 locked done, and erc20/nep20 minted done
+- 2:`WithDrawPending`   when withdraw, erc20/nep20 burned done, but nep5 not returned yet
+- 3:`WithDrawDone`         when withdraw, erc20/nep20 burned done, and nep5 returned done
+- 4:`WithDrawFail`         when withdraw, erc20/nep20 burned done, but nep5 returned fail
 
 
 
@@ -70,9 +68,9 @@ step1:  lock nep5 token,  there are two ways to call,  you can choose either.
 step2: mint erc20 token：
 
 1. first, client call hub `Info/SwapInfoByTxHash` by neo transaction hash regularly, wait state to DepositPending
-2. then, client call hub `Deposit/GetEthOwnerSign` to get hub's signature
-3. then, client call eth contract `mint` to mint erc20 token
-4. then, client call hub `Deposit/EthTransactionSent`  
+2. then, client call hub `Deposit/GetChainOwnerSign` to get hub's signature
+3. then, client call eth contract `mint` to mint erc20/bep20 token
+4. then, client call hub `Deposit/ChainTransactionSent`  
 
 step3: update ui
 
@@ -90,12 +88,13 @@ client:
 
 step1: burn erc20 token
 
-1. client call eth contract ` burn` to burn erc20 token.
-2. then, client call hub `Withdraw/EthTransactionSent`  
+1. client call eth contract ` burn` to burn erc20/bep20 token.
+2. then, client call hub `Withdraw/ChainTransactionSent`  
 
 step2: update ui
 
 1. client call hub `SwapInfoByTxHash` by eth transaction hash regularly. if state is WithdrawDone , represents the whole process successfully. then updata ui 
+
 
 
 
